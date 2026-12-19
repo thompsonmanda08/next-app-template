@@ -7,7 +7,7 @@ import Image from 'next/image';
 // Note: Replace with actual auth actions implementation
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { addToast } from '@heroui/react';
+import { toast } from '@heroui/react';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -32,25 +32,15 @@ export default function ForgotPasswordPage() {
 
       if (response.success) {
         router.push(`/?password_reset_link_sent=${true}`);
-        addToast({
-          color: 'success',
-          title: 'Success',
+        toast.success('Success', {
           description: 'Password reset link sent successfully!',
         });
       } else {
-        addToast({
-          color: 'danger',
-          title: 'Error',
-          description: 'Failed to send reset email',
-        });
+        toast.danger('Error', { description: 'Failed to send reset email' });
         setMessage('Error: Failed to send reset email');
       }
     } catch (error) {
-      addToast({
-        color: 'danger',
-        title: 'Error',
-        description: 'An unexpected error occurred',
-      });
+      toast.danger('Error', { description: 'An unexpected error occurred' });
       setMessage('Error: An unexpected error occurred');
     } finally {
       setIsSubmitting(false);
@@ -80,8 +70,8 @@ export default function ForgotPasswordPage() {
         />
         <Button
           type="submit"
-          disabled={isSubmitting}
-          isLoading={isSubmitting}
+          isDisabled={isSubmitting}
+          isPending={isSubmitting}
           className="w-full"
         >
           {isSubmitting ? 'Sending...' : 'Send Reset Link'}

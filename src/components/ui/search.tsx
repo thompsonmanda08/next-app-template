@@ -41,7 +41,7 @@ export default function Search({
   return (
     <form
       className={cn(
-        'group relative flex h-fit w-full flex-grow-0 gap-2',
+        'group relative flex h-fit w-full grow-0 gap-2',
         className,
         wrapper,
       )}
@@ -59,7 +59,6 @@ export default function Search({
           base,
           input,
         )}
-        classNames={{ wrapper: 'max-w-xl' }}
         placeholder={placeholder || 'Search...'}
         value={value}
         onChange={(e: any) => onChange?.(e.target.value)}

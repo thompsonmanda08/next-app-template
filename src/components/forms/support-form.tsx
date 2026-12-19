@@ -1,5 +1,5 @@
 'use client';
-import { addToast } from '@heroui/react';
+import { toast } from '@heroui/react';
 import { useState } from 'react';
 
 import { Button } from '../ui/button';
@@ -30,9 +30,7 @@ function SupportForm() {
       if (response) {
         e.currentTarget?.reset();
 
-        addToast({
-          color: 'success',
-          title: 'Success',
+        toast.success('Success', {
           description: 'Message was sent Successfully!',
         });
       }
@@ -45,7 +43,7 @@ function SupportForm() {
   return (
     <>
       {' '}
-      <div className="mx-auto max-w-lg p-6 bg-white rounded-lg shadow-sm border">
+      <div className="mx-auto max-w-lg p-6 bg-white rounded-lg shadow-xs border">
         <form
           className="mx-auto flex w-full max-w-md flex-col gap-4"
           onSubmit={handleOnSubmit}
@@ -86,7 +84,7 @@ function SupportForm() {
             <div className="mt-2">
               <textarea
                 required
-                className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary/80 sm:text-sm sm:leading-6"
+                className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary/80 sm:text-sm sm:leading-6"
                 defaultValue={''}
                 id="message"
                 name="Message"
@@ -96,7 +94,7 @@ function SupportForm() {
           </div>
           <Button
             isDisabled={isLoading}
-            isLoading={isLoading}
+            isPending={isLoading}
             loadingText={'Sending...'}
             type="submit"
           >

@@ -28,7 +28,7 @@ function Loader({
   return (
     <div
       className={cn(
-        'grid min-h-80 min-w-80 flex-1 flex-grow place-items-center rounded-xl bg-card/10 py-8',
+        'grid min-h-80 min-w-80 flex-1 grow place-items-center rounded-xl bg-card/10 py-8',
         wrapper,
       )}
     >
@@ -40,18 +40,23 @@ function Loader({
           { 'flex-row': isLandscape },
         )}
       >
-        <Spinner 
-          className={spinner} 
-          color={color as any} 
-          size={typeof size === 'number' 
-            ? size <= 18 ? 'sm' : size <= 32 ? 'md' : 'lg'
-            : size as any
-          } 
+        <Spinner
+          className={spinner}
+          color={color as any}
+          size={
+            typeof size === 'number'
+              ? size <= 18
+                ? 'sm'
+                : size <= 32
+                  ? 'md'
+                  : 'lg'
+              : (size as any)
+          }
         />
         {loadingText && (
           <p
             className={cn(
-              'mt-4 max-w-sm break-words font-bold text-foreground/80',
+              'mt-4 max-w-sm wrap-break-word font-bold text-foreground/80',
               text,
             )}
           >

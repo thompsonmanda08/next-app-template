@@ -1,5 +1,5 @@
 'use client';
-import { HeroUIProvider, ToastProvider } from '@heroui/react';
+import { Toast } from '@heroui/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { motion } from 'framer-motion';
@@ -34,28 +34,26 @@ function Providers({
         attribute="class"
         defaultTheme="light"
       >
-        <HeroUIProvider locale="en-GB">
-          {!online && (
-            <motion.div
-              className="relative -top-1 left-0 right-0 z-[999] mb-4 bg-red-500 p-2 py-2 text-xs font-bold capitalize text-white"
-              transition={{
-                type: 'spring',
-                stiffness: 100,
-                ease: 'easeInOut',
-                duration: 0.3,
-              }}
-              whileInView={{
-                y: [-20, 1],
-                opacity: [0, 1],
-              }}
-            >
-              NETWORK ERROR: Check your internet connection and try again!
-            </motion.div>
-          )}
-          {children}
+        {!online && (
+          <motion.div
+            className="relative -top-1 left-0 right-0 z-999 mb-4 bg-red-500 p-2 py-2 text-xs font-bold capitalize text-white"
+            transition={{
+              type: 'spring',
+              stiffness: 100,
+              ease: 'easeInOut',
+              duration: 0.3,
+            }}
+            whileInView={{
+              y: [-20, 1],
+              opacity: [0, 1],
+            }}
+          >
+            NETWORK ERROR: Check your internet connection and try again!
+          </motion.div>
+        )}
+        {children}
 
-          <ToastProvider placement={'top-right'} toastOffset={8} />
-        </HeroUIProvider>
+        <Toast.Provider placement="top end" />
       </NextThemesProvider>
 
       <ReactQueryDevtools initialIsOpen={false} />

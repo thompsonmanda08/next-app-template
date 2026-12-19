@@ -1,13 +1,13 @@
 # Create WebbX App
 
-A modern, production-ready Next.js 15 template with TypeScript, Tailwind CSS, and an interactive setup experience.
+A modern, production-ready Next.js 16 template with TypeScript, Tailwind CSS, and an interactive setup experience.
 
 ## ✨ Features
 
-- ⚡ **Next.js 15** with App Router and Turbo
+- ⚡ **Next.js 16** with App Router and Turbopack
 - 🔷 **TypeScript** for type safety
-- 🎨 **Tailwind CSS v3/v4** - Choose your preferred version during setup
-- 🧩 **HeroUI Integration** - Modern UI components with full Tailwind v4 support
+- 🎨 **Tailwind CSS v4** - CSS-first configuration
+- 🧩 **HeroUI v3** - Modern UI components built on React Aria
 - 📦 **Smart Package Manager** - Auto-detects Bun/Yarn/npm
 - 🔐 **Authentication Ready** - Pre-built auth forms and layouts
 - 📱 **Responsive Design** - Mobile-first approach
@@ -17,7 +17,6 @@ A modern, production-ready Next.js 15 template with TypeScript, Tailwind CSS, an
   - TanStack Query (Data Fetching) 
   - Framer Motion (Animations)
   - React Dropzone (File Handling)
-  - HeroUI (UI Components)
 - 🛠 **Development Tools** - ESLint, Prettier, TypeScript
 - 🐳 **Docker Ready** - Production-ready Dockerfile
 - 🚀 **Interactive Setup** - Choose only what you need
@@ -57,27 +56,19 @@ The template includes an interactive setup process that lets you choose:
 - **Yarn** (stable) 
 - **npm** (default)
 
-### Tailwind CSS Version
-- **v3** (stable, widely supported)
-- **v4** (beta, modern features)
-
 ### Optional Packages
 - **Zustand** - State management
 - **TanStack Query** - Data fetching & caching
 - **Framer Motion** - Animations
-- **HeroUI** - Modern React component library
 - **React Dropzone** - File handling
-- **ShadCN UI** - Optional component library (choose during setup)
 
-### UI Components
-- **HeroUI** (default) - Modern components with excellent Tailwind integration
-- **ShadCN UI** (optional) - Customizable components for Tailwind v3
+HeroUI v3, Tailwind CSS v4 and Lucide React are always included.
 
 ## 📁 Project Structure
 
 ```
 src/
-├── app/                    # Next.js 15 App Router
+├── app/                    # Next.js 16 App Router
 │   ├── (auth)/            # Authentication pages (login, register, etc.)
 │   ├── (private)/         # Protected routes (dashboard, etc.)
 │   ├── (public)/          # Public pages (support, legal, etc.)
@@ -93,12 +84,12 @@ src/
 ├── hooks/                 # Custom React hooks
 ├── lib/                   # Utility libraries (utils, constants, etc.)
 ├── types/                 # TypeScript type definitions
-└── middleware.ts          # Next.js middleware
+└── proxy.ts               # Next.js proxy (formerly middleware)
 ```
 
 ## 📜 Available Scripts
 
-- `npm run dev` - Start development server with Turbo
+- `npm run dev` - Start development server (Turbopack)
 - `npm run build` - Build for production  
 - `npm run build:clean` - Clean build (removes .next)
 - `npm run build:production` - Production build with NODE_ENV
@@ -130,15 +121,14 @@ docker run -p 3000:3000 my-app:1.0.0
 
 ### Branding & Content
 1. **Logo**: Replace logo in `src/components/base/logo.tsx`
-2. **Colors**: Edit CSS variables in `src/app/globals.css` or `hero.ts` config
+2. **Colors**: Edit the HeroUI CSS variables in `src/app/globals.css`
 3. **Typography**: Modify font imports in `src/app/layout.tsx`
 4. **Content**: Update placeholder text in components and pages
 
 ### Theme Configuration
-- **HeroUI Themes**: Edit `hero.ts` for comprehensive theme customization
-- **Tailwind v3**: Edit `tailwind.config.ts` (if using v3)
-- **Tailwind v4**: Modify CSS variables in `src/app/globals.css` (default)
-- **Dark mode**: Colors automatically adjust via CSS variables and HeroUI themes
+- **HeroUI Themes**: Edit the `:root` and `.dark` variables in `src/app/globals.css` ([theming docs](https://heroui.com/docs/react/getting-started/theming))
+- **Tailwind**: Add tokens in the `@theme inline` block of `src/app/globals.css`
+- **Dark mode**: Colors switch with the `.dark` class set by next-themes
 
 ### Adding Features
 1. **New pages**: Add to appropriate route groups in `src/app/`
@@ -149,16 +139,15 @@ docker run -p 3000:3000 my-app:1.0.0
 ## 🛠 Tech Stack
 
 ### Core
-- **Framework**: Next.js 15 with App Router
+- **Framework**: Next.js 16 with App Router, React 19
 - **Language**: TypeScript
-- **Styling**: Tailwind CSS v3/v4 (your choice)
+- **Styling**: Tailwind CSS v4
 - **Package Manager**: Bun/Yarn/npm (auto-detected)
 
 ### Default Integrations
-- **UI Components**: HeroUI (included by default)
+- **UI Components**: HeroUI v3 (included by default)
 
 ### Optional Integrations (Choose during setup)
-- **ShadCN UI**: Alternative component library
 - **Icons**: Lucide React
 - **State Management**: Zustand
 - **Data Fetching**: TanStack Query
@@ -174,9 +163,8 @@ docker run -p 3000:3000 my-app:1.0.0
 
 ## 📦 Version Information
 
-- **Current Release**: `1.6.0` (stable, HeroUI as default UI library)
-- **Previous**: `1.5.1` (ShadCN as default)
-- **Coming Soon**: `2.0.0` (major release with enhanced features)
+- **Current Release**: `2.0.0` (Next.js 16, React 19, Tailwind CSS v4, HeroUI v3)
+- **Previous**: `1.6.0` (Next.js 15, HeroUI v2)
 
 ### Using Different Versions
 ```bash
