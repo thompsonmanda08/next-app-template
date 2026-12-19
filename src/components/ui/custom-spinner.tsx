@@ -3,20 +3,25 @@ import { cn } from '@/lib/utils';
 
 type CustomSpinnerProps = Partial<SpinnerProps> & {
   size?: number | 'sm' | 'md' | 'lg';
-  color?: 'current' | 'white' | 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger';
+  color?: SpinnerProps['color'];
   className?: string;
 };
 
-export default function Spinner({ 
-  size = 'md', 
-  color = 'primary', 
+export default function Spinner({
+  size = 'md',
+  color = 'current',
   className = '',
-  ...props 
+  ...props
 }: CustomSpinnerProps) {
   // Convert number size to HeroUI size format
-  const heroUISize = typeof size === 'number' 
-    ? size <= 18 ? 'sm' : size <= 32 ? 'md' : 'lg'
-    : size;
+  const heroUISize =
+    typeof size === 'number'
+      ? size <= 18
+        ? 'sm'
+        : size <= 32
+          ? 'md'
+          : 'lg'
+      : size;
 
   return (
     <div className="flex flex-1 items-center justify-center">

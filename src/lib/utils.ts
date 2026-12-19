@@ -1,6 +1,5 @@
 import axios, { AxiosInstance } from 'axios';
-import { clsx } from 'clsx';
-import { ClassValue } from 'clsx/clsx';
+import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
 // Generic type for activity log groups
