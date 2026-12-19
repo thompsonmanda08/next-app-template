@@ -17,6 +17,9 @@ function ThemeSwitcher({ className }: { className?: string }) {
 
   return (
     <NavIconButton
+      aria-label={
+        theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'
+      }
       className={className}
       onClick={() => {
         if (theme === 'light') {

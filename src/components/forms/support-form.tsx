@@ -12,7 +12,8 @@ function SupportForm() {
     e.preventDefault();
     setIsLoading(true);
 
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
 
     const mobileNumber = formData.get('MobileNumber')?.toString().trim();
     const fullName = formData.get('FullName')?.toString().trim();
@@ -28,13 +29,14 @@ function SupportForm() {
       });
 
       if (response) {
-        e.currentTarget?.reset();
+        form.reset();
 
         toast.success('Success', {
           description: 'Message was sent Successfully!',
         });
       }
     } catch (error) {
+      toast.danger('Error', { description: 'Message could not be sent' });
     } finally {
       setIsLoading(false);
     }
@@ -43,7 +45,7 @@ function SupportForm() {
   return (
     <>
       {' '}
-      <div className="mx-auto max-w-lg p-6 bg-white rounded-lg shadow-xs border">
+      <div className="mx-auto max-w-lg p-6 bg-background rounded-lg shadow-xs border">
         <form
           className="mx-auto flex w-full max-w-md flex-col gap-4"
           onSubmit={handleOnSubmit}
@@ -52,31 +54,36 @@ function SupportForm() {
             required
             label="Full Name"
             name="FullName"
-            placeholder="Jonas Banda"
+            autoComplete="name"
+            placeholder="Jane Doe"
           />
           <Input
             required
             label="Business Name"
             name="BusinessName"
-            placeholder="BGS LTD"
+            autoComplete="organization"
+            placeholder="Acme Ltd"
           />
 
           <Input
             required
             label="Mobile Number"
             name="MobileNumber"
-            placeholder="0977889910"
+            autoComplete="tel"
+            placeholder="+1 555 000 0000"
+            type="tel"
           />
           <Input
             required
             label="Email Address"
             name="Email"
-            placeholder="bgsgroup@mail.com"
+            autoComplete="email"
+            placeholder="jane@example.com"
             type="email"
           />
           <div>
             <label
-              className="block text-sm font-medium leading-6 text-foreground/50 "
+              className="block text-sm font-medium leading-6 text-foreground"
               htmlFor="message"
             >
               Message
@@ -84,7 +91,7 @@ function SupportForm() {
             <div className="mt-2">
               <textarea
                 required
-                className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary/80 sm:text-sm sm:leading-6"
+                className="block w-full rounded-md border-0 bg-transparent px-3 py-1.5 text-foreground shadow-xs ring-1 ring-inset ring-border placeholder:text-muted-foreground focus:ring-2 focus:ring-inset focus:ring-primary/80 sm:text-sm sm:leading-6"
                 defaultValue={''}
                 id="message"
                 name="Message"

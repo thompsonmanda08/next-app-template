@@ -7,7 +7,7 @@ export default function AuthLayout({
 }) {
   // return
   return (
-    <div className="h-screen w-screen bg-background flex flex-row">
+    <div className="min-h-dvh w-full bg-background flex flex-row">
       {/* Left Panel - Auth Forms */}
       <div className="flex-1 flex items-center justify-center p-8 overflow-y-auto">
         {children}

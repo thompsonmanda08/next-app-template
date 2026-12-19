@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Input } from '@/components/ui/input';
@@ -17,10 +17,14 @@ export default function ResetForgotPasswordPage() {
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  if (!token) {
+  useEffect(() => {
     // If no token is provided, redirect to forgot password page
-    router.push('/forgot-password');
+    if (token) return;
     toast.danger('Error', { description: 'No reset token provided.' });
+    router.replace('/forgot-password');
+  }, [token, router]);
+
+  if (!token) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
@@ -71,10 +75,10 @@ export default function ResetForgotPasswordPage() {
   return (
     <div className="w-full max-w-md">
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-light text-black mb-2">
+        <h1 className="text-4xl font-light text-foreground mb-2">
           Reset <span className="font-bold">Password</span>
         </h1>
-        <p className="text-gray-600">Change your Password?</p>
+        <p className="text-muted-foreground">Change your Password?</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">

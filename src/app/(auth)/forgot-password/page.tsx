@@ -31,7 +31,7 @@ export default function ForgotPasswordPage() {
       const response = { success: true };
 
       if (response.success) {
-        router.push(`/?password_reset_link_sent=${true}`);
+        router.push('/login');
         toast.success('Success', {
           description: 'Password reset link sent successfully!',
         });
@@ -50,10 +50,12 @@ export default function ForgotPasswordPage() {
   return (
     <div className="w-full max-w-md">
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-light text-black mb-2">
-          Welcome <span className="font-bold">Back</span>
+        <h1 className="text-4xl font-light text-foreground mb-2">
+          Forgot <span className="font-bold">Password</span>
         </h1>
-        <p className="text-gray-600">Forgot your Password?</p>
+        <p className="text-muted-foreground">
+          We&apos;ll email you a reset link.
+        </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4 w-full">
@@ -91,11 +93,11 @@ export default function ForgotPasswordPage() {
       </form>
 
       <div className="mt-8 text-center">
-        <p className="text-gray-600">
+        <p className="text-muted-foreground">
           Don&apos;t have an account?{' '}
           <Link
             href="/register"
-            className="text-black font-medium hover:underline"
+            className="text-foreground font-medium hover:underline"
           >
             Sign up
           </Link>
@@ -105,7 +107,7 @@ export default function ForgotPasswordPage() {
       <div className="mt-6 text-center">
         <Link
           href="/login"
-          className="text-sm text-gray-500 hover:text-gray-700 transition-colors"
+          className="text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           Oh! I remember my password
         </Link>

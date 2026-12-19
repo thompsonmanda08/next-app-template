@@ -52,19 +52,8 @@ export default function ErrorPage() {
   );
 
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   const currentError = errorMessages[errorCode] || errorMessages.default;
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
 
   const handleRefresh = () => {
     setIsRefreshing(true);
@@ -81,8 +70,8 @@ export default function ErrorPage() {
         <div
           className="absolute w-96 h-96 bg-purple-200/30 dark:bg-purple-500/20 rounded-full blur-3xl animate-pulse"
           style={{
-            left: mousePosition.x / 10,
-            top: mousePosition.y / 10,
+            left: '10%',
+            top: '10%',
             transform: 'translate(-50%, -50%)',
           }}
         />
@@ -207,10 +196,11 @@ export default function ErrorPage() {
             key={i}
             className="absolute w-2 h-2 bg-purple-300/50 dark:bg-purple-500/30 rounded-full animate-ping"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 2}s`,
-              animationDuration: `${2 + Math.random() * 2}s`,
+              // Fixed spread: Math.random() re-rolled every render and mismatched SSR
+              left: `${(i * 37) % 100}%`,
+              top: `${(i * 53) % 100}%`,
+              animationDelay: `${(i % 5) * 0.4}s`,
+              animationDuration: `${2 + (i % 3) * 0.7}s`,
             }}
           />
         ))}

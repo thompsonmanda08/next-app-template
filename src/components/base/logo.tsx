@@ -23,7 +23,7 @@ export default function Logo({
       </div>
       {showText && (
         <span className="text-xl font-bold text-gray-900 dark:text-white">
-          Konza
+          WebbX
         </span>
       )}
     </div>

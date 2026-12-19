@@ -91,7 +91,7 @@ function LoginForm() {
 
       if (response?.success) {
         toast.success('Success', { description: 'Login successful!' });
-        router.push('/home');
+        router.push('/dashboard');
       } else {
         setError({
           status: true,
@@ -126,12 +126,11 @@ function LoginForm() {
     <div className="mx-auto w-full max-w-sm flex-auto p-6 ">
       <form className="flex flex-col gap-4" role="form" onSubmit={handleLogin}>
         <Input
-          aria-describedby="email-addon"
-          aria-label="Email"
-          label="Email or Username"
+          autoComplete="email"
+          label="Email"
           name="email"
           type="email"
-          placeholder="Enter your email or username"
+          placeholder="Enter your email"
           value={formData.email}
           onChange={(e) => {
             updateFormData({ email: e.target.value });
@@ -142,8 +141,7 @@ function LoginForm() {
         />
 
         <Input
-          aria-describedby="password-addon"
-          aria-label="Password"
+          autoComplete="current-password"
           label="Password"
           name="password"
           placeholder="Enter Password"
@@ -160,7 +158,8 @@ function LoginForm() {
             formData.password.length > 0 && (
               <button
                 type="button"
-                className="cursor-pointer text-gray-400 hover:text-gray-600"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="-m-3 cursor-pointer p-3 text-muted-foreground hover:text-foreground"
                 onClick={() => setShowPassword(!showPassword)}
               >
                 {showPassword ? (
@@ -178,12 +177,7 @@ function LoginForm() {
           isPending={isLoading}
           loadingText={'Signing In...'}
           type="submit"
-          isDisabled={
-            isLoading ||
-            !formData.email.trim() ||
-            !formData.password.trim() ||
-            Object.keys(fieldErrors).some((key) => fieldErrors[key])
-          }
+          isDisabled={isLoading}
         >
           Sign in
         </Button>

@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { motion } from 'framer-motion';
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
-import { PropsWithChildren, useEffect, useState } from 'react';
+import { PropsWithChildren } from 'react';
 
 import { useNetwork } from '@/hooks/use-network';
 import { Session } from '@/types';
@@ -18,14 +18,6 @@ function Providers({
   session?: Session | null;
 }) {
   const { online } = useNetwork();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
-
   return (
     <QueryClientProvider client={queryClient}>
       <NextThemesProvider
@@ -36,6 +28,7 @@ function Providers({
       >
         {!online && (
           <motion.div
+            role="status"
             className="relative -top-1 left-0 right-0 z-999 mb-4 bg-red-500 p-2 py-2 text-xs font-bold capitalize text-white"
             transition={{
               type: 'spring',

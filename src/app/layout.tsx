@@ -1,39 +1,39 @@
 /**
  * 🚀 ROOT LAYOUT - SEO & METADATA CONFIGURATION
- * 
+ *
  * This file contains all SEO and metadata settings for your Next.js application.
- * 
+ *
  * 📝 TO CUSTOMIZE FOR YOUR APP:
- * 
+ *
  * 1. 🎨 APP CONFIGURATION (Lines ~70-75):
  *    - Update app name, description, URL, and social media handles
  *    - Add your domain and social media images
- * 
+ *
  * 2. 🔍 SEO KEYWORDS (Lines ~100-110):
  *    - Replace generic keywords with industry-specific terms
  *    - Add your app's main features and target keywords
- * 
+ *
  * 3. 📱 SOCIAL MEDIA (Lines ~125-155):
  *    - Update Open Graph and Twitter card titles/descriptions
  *    - Add your social media image URLs (1200x630 pixels)
- * 
+ *
  * 4. 🎯 ICONS & FAVICONS (Lines ~160-175):
  *    - Add your favicon files to the /public directory
  *    - Update icon file paths and sizes
- * 
+ *
  * 5. 🔐 SEARCH CONSOLE (Lines ~210-215):
  *    - Add your Google Search Console verification code
  *    - Add other webmaster tool verification codes
- * 
+ *
  * 6. 📋 STRUCTURED DATA (Lines ~235-285):
  *    - Update company information and contact details
  *    - Add your app's features and pricing information
  *    - Update social media profiles
- * 
+ *
  * 7. ⚡ PERFORMANCE (Lines ~320-330):
  *    - Add preconnect links for external services you use
  *    - Add DNS prefetch for better loading speed
- * 
+ *
  * 💡 SEO BEST PRACTICES:
  * - Keep titles under 60 characters
  * - Keep descriptions between 150-160 characters
@@ -204,11 +204,13 @@ export const metadata: Metadata = {
       },
       {
         url: '/favicon-32x32.png', // 📁 Add your 32x32 favicon
-        sizes: '32x32', 
+        sizes: '32x32',
         type: 'image/png',
       },
     ],
-    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }], // 🍎 Apple touch icon
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ], // 🍎 Apple touch icon
     shortcut: '/favicon.ico', // 🔗 Traditional favicon
   },
 
@@ -335,12 +337,12 @@ export default async function RootLayout({ children }: PropsWithChildren) {
   return (
     <html
       lang="en"
-      className={cn('h-screen scroll-smooth bg-background antialiased light')}
+      className={cn('h-screen scroll-smooth bg-background antialiased')}
       suppressHydrationWarning
     >
-    <head>
-      <meta name="apple-mobile-web-app-title" content="WebbX" />
-    </head>
+      <head>
+        <meta name="apple-mobile-web-app-title" content="WebbX" />
+      </head>
       <body
         className={cn(
           'flex min-h-screen flex-col bg-background font-inter overflow-x-hidden',

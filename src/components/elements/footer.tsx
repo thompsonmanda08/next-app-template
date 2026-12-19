@@ -9,10 +9,11 @@ export function Footer() {
           {/* Logo and description */}
           <div className="col-span-1 md:col-span-2">
             <h3 className="text-lg font-semibold text-foreground mb-3">
-              Konza
+              WebbX Template
             </h3>
             <p className="text-sm text-foreground/70 mb-4 max-w-md">
-              Sort it. Pay only when you use it.
+              A modern Next.js template with TypeScript, Tailwind CSS, and
+              comprehensive tooling for building production-ready applications.
             </p>
           </div>
 
@@ -22,14 +23,6 @@ export function Footer() {
               Quick Links
             </h4>
             <ul className="space-y-2">
-              <li>
-                <Link
-                  href="/docs"
-                  className="text-sm text-foreground/70 hover:text-foreground"
-                >
-                  Documentation
-                </Link>
-              </li>
               <li>
                 <Link
                   href="/support"
@@ -85,7 +78,8 @@ export function Footer() {
 
         <div className="border-t mt-8 pt-6 text-center">
           <p className="text-sm text-foreground/60">
-            © {new Date().getFullYear()} Konza
+            © {new Date().getFullYear()} WebbX Template. Built with Next.js and
+            Tailwind CSS.
           </p>
         </div>
       </div>

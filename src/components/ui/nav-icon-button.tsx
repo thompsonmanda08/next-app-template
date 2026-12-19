@@ -9,17 +9,20 @@ function NavIconButton({
   className,
   onClick,
   children,
+  ...props
 }: PropsWithChildren & {
+  'aria-label'?: string;
   className?: string;
   onClick?: () => void;
 }) {
   return (
     <Button
       className={cn(
-        'cursor-pointer p-1 rounded-lg hover:text-primary text-slate-400 dark:text-slate-200 dark:bg-primary bg-foreground/5 text-foreground/60 dark:text-primary-foreground transition-all duration-300 ease-in-out hover:opacity-90 hover:scale-[0.99] max-w-8 max-h-8 aspect-square',
+        'cursor-pointer p-1 rounded-lg hover:text-primary text-slate-400 dark:text-slate-200 dark:bg-primary bg-foreground/5 text-foreground/60 dark:text-primary-foreground transition-all duration-300 ease-in-out hover:opacity-90 hover:scale-[0.99] size-11',
         className,
       )}
       onClick={onClick}
+      {...props}
     >
       {children}
     </Button>
